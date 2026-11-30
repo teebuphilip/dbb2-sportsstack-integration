@@ -5,24 +5,116 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    {"key": "base_url", "value": "https://backend-production-644d7.up.railway.app", "type": "string"},
-    {"key": "api_key", "value": "", "type": "string"},
-    {"key": "player_id", "value": "203999", "type": "string"},
-    {"key": "player_name", "value": "Nikola Jokić", "type": "string"},
-    {"key": "team", "value": "DEN", "type": "string"},
-    {"key": "query", "value": "Nikola Jokić", "type": "string"},
-    {"key": "date", "value": "2025-01-15", "type": "string"},
-    {"key": "seasons", "value": "3", "type": "string"},
-    {"key": "use_game_day", "value": "false", "type": "string"},
-    {"key": "include_contextual_variance", "value": "false", "type": "string"},
-    {"key": "comp_count", "value": "5", "type": "string"},
-    {"key": "archetype", "value": "SF_05", "type": "string"},
-    {"key": "age_band", "value": "24-27", "type": "string"},
-    {"key": "signal", "value": "ON_ARCHETYPE_CURVE", "type": "string"},
-    {"key": "limit", "value": "10", "type": "string"},
-    {"key": "top_n", "value": "10", "type": "string"},
-    {"key": "roster_size", "value": "5", "type": "string"},
-    {"key": "receive_player_id", "value": "203932", "type": "string"}
+    {
+      "key": "base_url",
+      "value": "https://backend-production-644d7.up.railway.app",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "player_id",
+      "value": "203999",
+      "type": "string"
+    },
+    {
+      "key": "player_name",
+      "value": "Nikola Jokić",
+      "type": "string"
+    },
+    {
+      "key": "team",
+      "value": "DEN",
+      "type": "string"
+    },
+    {
+      "key": "query",
+      "value": "Nikola Jokić",
+      "type": "string"
+    },
+    {
+      "key": "date",
+      "value": "2025-01-15",
+      "type": "string"
+    },
+    {
+      "key": "seasons",
+      "value": "3",
+      "type": "string"
+    },
+    {
+      "key": "use_game_day",
+      "value": "false",
+      "type": "string"
+    },
+    {
+      "key": "include_contextual_variance",
+      "value": "false",
+      "type": "string"
+    },
+    {
+      "key": "comp_count",
+      "value": "5",
+      "type": "string"
+    },
+    {
+      "key": "archetype",
+      "value": "SF_05",
+      "type": "string"
+    },
+    {
+      "key": "age_band",
+      "value": "24-27",
+      "type": "string"
+    },
+    {
+      "key": "signal",
+      "value": "ON_ARCHETYPE_CURVE",
+      "type": "string"
+    },
+    {
+      "key": "limit",
+      "value": "10",
+      "type": "string"
+    },
+    {
+      "key": "top_n",
+      "value": "10",
+      "type": "string"
+    },
+    {
+      "key": "roster_size",
+      "value": "5",
+      "type": "string"
+    },
+    {
+      "key": "receive_player_id",
+      "value": "203932",
+      "type": "string"
+    },
+    {
+      "key": "projection_mode",
+      "value": "daily_ewm",
+      "type": "string"
+    },
+    {
+      "key": "start_date",
+      "value": "2026-11-01",
+      "type": "string"
+    },
+    {
+      "key": "end_date",
+      "value": "2026-11-30",
+      "type": "string"
+    },
+    {
+      "key": "include_empty_dates",
+      "value": "false",
+      "type": "string"
+    }
   ],
   "item": [
     {
@@ -30,19 +122,35 @@
       "item": [
         {
           "name": "Health",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/health"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health"
+          }
         },
         {
           "name": "Lookup player ID",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/players/lookup?query={{query}}&limit={{limit}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/players/lookup?query={{query}}&limit={{limit}}"
+          }
         },
         {
           "name": "Today's projections",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/projections/today"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projections/today"
+          }
         },
         {
           "name": "Historical projections",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/api/local/historical-projections?date={{date}}&seasons={{seasons}}&use_game_day={{use_game_day}}&include_contextual_variance={{include_contextual_variance}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/local/historical-projections?date={{date}}&seasons={{seasons}}&use_game_day={{use_game_day}}&include_contextual_variance={{include_contextual_variance}}"
+          }
         }
       ]
     },
@@ -51,19 +159,35 @@
       "item": [
         {
           "name": "Player profile by ID",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/api/team/player-profile?player_id={{player_id}}&comp_count={{comp_count}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/team/player-profile?player_id={{player_id}}&comp_count={{comp_count}}"
+          }
         },
         {
           "name": "Player profile by name",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/api/team/player-profile?player_name={{player_name}}&comp_count={{comp_count}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/team/player-profile?player_name={{player_name}}&comp_count={{comp_count}}"
+          }
         },
         {
           "name": "Search historical comps",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/api/comps/search?query={{query}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/comps/search?query={{query}}"
+          }
         },
         {
           "name": "Historical comps for player",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/api/comps/player/{{player_id}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/comps/player/{{player_id}}"
+          }
         }
       ]
     },
@@ -72,19 +196,35 @@
       "item": [
         {
           "name": "Archetype summary",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/archetype-advanced/summary"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/archetype-advanced/summary"
+          }
         },
         {
           "name": "Archetype baselines",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/archetype-advanced/baselines?archetype={{archetype}}&age_band={{age_band}}&limit={{limit}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/archetype-advanced/baselines?archetype={{archetype}}&age_band={{age_band}}&limit={{limit}}"
+          }
         },
         {
           "name": "Archetype player deviations",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/archetype-advanced/player-deviations?team={{team}}&signal={{signal}}&limit={{limit}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/archetype-advanced/player-deviations?team={{team}}&signal={{signal}}&limit={{limit}}"
+          }
         },
         {
           "name": "Team advanced archetype",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/teams/{{team}}/advanced-archetype"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/teams/{{team}}/advanced-archetype"
+          }
         }
       ]
     },
@@ -93,19 +233,35 @@
       "item": [
         {
           "name": "Competitive traits summary",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/competitive-traits/summary"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/competitive-traits/summary"
+          }
         },
         {
           "name": "Competitive traits baselines",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/competitive-traits/baselines?position=C&limit={{limit}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/competitive-traits/baselines?position=C&limit={{limit}}"
+          }
         },
         {
           "name": "Competitive trait players",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/competitive-traits/players?team={{team}}&limit={{limit}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/competitive-traits/players?team={{team}}&limit={{limit}}"
+          }
         },
         {
           "name": "Team competitive traits",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/roster-construction/competitive-traits/teams/{{team}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/roster-construction/competitive-traits/teams/{{team}}"
+          }
         }
       ]
     },
@@ -116,25 +272,49 @@
           "name": "Optimize lineup",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "body": {"mode": "raw", "raw": "{\n  \"player_ids\": [\"203999\", \"1628983\", \"1630552\", \"1630639\", \"203932\"],\n  \"roster_size\": {{roster_size}}\n}"},
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"player_ids\": [\"203999\", \"1628983\", \"1630552\", \"1630639\", \"203932\"],\n  \"roster_size\": {{roster_size}}\n}"
+            },
             "url": "{{base_url}}/tools/lineup/optimize"
           }
         },
         {
           "name": "Similar players",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/similar-players?player_id={{player_id}}&top_n={{top_n}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/similar-players?player_id={{player_id}}&top_n={{top_n}}"
+          }
         },
         {
           "name": "Streaming candidates",
-          "request": {"method": "GET", "header": [], "url": "{{base_url}}/tools/streaming-candidates?limit={{limit}}"}
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/tools/streaming-candidates?limit={{limit}}"
+          }
         },
         {
           "name": "Analyze trade",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "body": {"mode": "raw", "raw": "{\n  \"give_player_ids\": [\"{{player_id}}\"],\n  \"receive_player_ids\": [\"{{receive_player_id}}\"]\n}"},
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"give_player_ids\": [\"{{player_id}}\"],\n  \"receive_player_ids\": [\"{{receive_player_id}}\"]\n}"
+            },
             "url": "{{base_url}}/tools/trade/analyze"
           }
         }
@@ -145,7 +325,61 @@
       "item": [
         {
           "name": "Baseline projections",
-          "request": {"method": "GET", "header": [{"key": "X-API-Key", "value": "{{api_key}}"}], "url": "{{base_url}}/api/internal/baseline-projections"}
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/internal/baseline-projections"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DailyEngine V3",
+      "description": "Dated DailyEngine V3 service requests. The response reports the served artifact model and projection mode.",
+      "item": [
+        {
+          "name": "Daily V3 projections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/services/daily/projections?date={{date}}&projection_mode={{projection_mode}}&player_id={{player_id}}"
+          }
+        },
+        {
+          "name": "Daily V3 slate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/services/daily/slate?date={{date}}&projection_mode={{projection_mode}}"
+          }
+        },
+        {
+          "name": "Daily V3 batch",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/services/daily/projections/batch?start_date={{start_date}}&end_date={{end_date}}&projection_mode={{projection_mode}}&include_empty_dates={{include_empty_dates}}"
+          }
         }
       ]
     }
